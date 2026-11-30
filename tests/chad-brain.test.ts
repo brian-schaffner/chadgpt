@@ -59,6 +59,7 @@ test("an interrupted warning still gets pressed", () => {
 test("instructions are narrated literally with pronouns swapped", () => {
   assert.equal(classify("Bring me my keys").action, "(brings you your keys)")
   assert.equal(classify("look behind you").action, "(looks behind himself)")
+  assert.equal(classify("Grab the wrench and get in the airlock.").action, "(grabs the wrench and gets in the airlock)")
 })
 
 test("instructions without a parsable verb fall back to a generic action", () => {

@@ -123,7 +123,8 @@ function describeAction(verb: string, rest: string): string {
     .split(/\s+/)
     .filter((word) => word && !FILLER.has(word))
     .map((word) => PRONOUNS[word] ?? word)
-    .slice(0, 6)
+    .slice(0, 12)
+    .map((word, index, all) => (all[index - 1] === "and" && ACTION_VERBS.has(word) ? thirdPerson(word) : word))
   const object = cutOff ? "it" : words.join(" ")
   return `(${thirdPerson(verb)}${object ? ` ${object}` : ""})`
 }
@@ -131,8 +132,14 @@ function describeAction(verb: string, rest: string): string {
 const FORBIDDEN_RE =
   /(?:^|[.!?,]\s*|\bchad,?\s+|\byou\s+)(?:whatever you do,?\s*)?(?:please\s+)?(?:don'?t|do not|never)\s+(press|push|touch|pull|open|click|eat|drink|look|go|read|flip|turn|say|move|answer|wake|feed|lick)\b([^.!?]*)/
 
-const INSTRUCTION_RE =
-  /^(?:(?:ok(?:ay)?|chad|hey chad|please|quick|now|listen)[,!\s]+)*(press|push|pull|grab|go|get|take|open|close|run|jump|hold|fix|turn|put|bring|follow|sit|stand|come|stop|wait|hide|give|hand|pick|climb|eat|drink|read|sing|dance|look|cut|throw|catch|hug|leave|fly|drive|shoot|call|carry|lift|flip|cross)\b(.*)$/
+const INSTRUCTION_VERBS =
+  "press|push|pull|grab|go|get|take|open|close|run|jump|hold|fix|turn|put|bring|follow|sit|stand|come|stop|wait|hide|give|hand|pick|climb|eat|drink|read|sing|dance|look|cut|throw|catch|hug|leave|fly|drive|shoot|call|carry|lift|flip|cross"
+
+const ACTION_VERBS = new Set(`${INSTRUCTION_VERBS}|touch|click|move|say|wake|feed|lick`.split("|"))
+
+const INSTRUCTION_RE = new RegExp(
+  `^(?:(?:ok(?:ay)?|chad|hey chad|please|quick|now|listen)[,!\\s]+)*(${INSTRUCTION_VERBS})\\b(.*)$`,
+)
 
 const RULES: [Intent, RegExp][] = [
   ["last_words", /\blast words\b/],

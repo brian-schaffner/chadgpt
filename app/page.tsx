@@ -299,7 +299,7 @@ export default function ChadGPTPage() {
           <dl className="space-y-1 text-gray-600">
             <StatRow label="Messages sent" value={stats.sent} />
             <StatRow label={'"Okay"s received'} value={stats.okays} />
-            <StatRow label="Longest message shrugged off" value={`${stats.longestShrugged} chars`} />
+            <StatRow label="Longest shrug-off" value={`${stats.longestShrugged} chars`} />
             <StatRow label="Buttons pressed" value={stats.buttons} />
             <StatRow label="Times left on read" value={stats.leftOnRead} />
           </dl>
@@ -443,7 +443,7 @@ export default function ChadGPTPage() {
 
         <div className="border-t border-gray-200 bg-white px-4 pt-3 pb-4">
           {scene && (
-            <div className="flex gap-2 overflow-x-auto pb-3 max-w-4xl mx-auto">
+            <div className="flex md:flex-wrap gap-2 overflow-x-auto pb-3 max-w-4xl mx-auto">
               {suggestions.map((prompt) => (
                 <button
                   key={prompt}

@@ -30,6 +30,20 @@ const CLIPS: Record<string, string> = {
 
 const clipFor = (text: string) => CLIPS[text.toLowerCase().replace(/[.!?]+$/, "").trim()]
 
+const clipAvailability = new Map<string, Promise<boolean>>()
+
+function isClipAvailable(clip: string): Promise<boolean> {
+  if (!clipAvailability.has(clip)) {
+    clipAvailability.set(
+      clip,
+      fetch(clip, { method: "HEAD" })
+        .then((res) => res.ok)
+        .catch(() => false),
+    )
+  }
+  return clipAvailability.get(clip)!
+}
+
 export const MOOD_LABELS: Record<ChadMood, string> = {
   chill: "chill",
   pleased: "mildly pleased",
@@ -59,11 +73,18 @@ export function ChadAvatar({ mood, isTyping = false, utterance, muted = false, s
     const clip = clipFor(utterance.text)
     if (!clip) return
 
-    const speedVariation = AUDIO_SPEED + (Math.random() - 0.5) * 0.2
-    const pitchVariation = 1 + (Math.random() - 0.5) * 0.1
-    audio.src = clip
-    audio.playbackRate = Math.max(0.8, Math.min(2.2, speedVariation * pitchVariation))
-    audio.play().catch(() => {})
+    let cancelled = false
+    isClipAvailable(clip).then((available) => {
+      if (!available || cancelled) return
+      const speedVariation = AUDIO_SPEED + (Math.random() - 0.5) * 0.2
+      const pitchVariation = 1 + (Math.random() - 0.5) * 0.1
+      audio.src = clip
+      audio.playbackRate = Math.max(0.8, Math.min(2.2, speedVariation * pitchVariation))
+      audio.play().catch(() => {})
+    })
+    return () => {
+      cancelled = true
+    }
   }, [utterance, muted])
 
   const badge = BADGES[mood]
