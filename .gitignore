@@ -14,3 +14,4 @@ models/
 tts_env/
 *.dylib
 *.node
+*.tsbuildinfo
