@@ -6,8 +6,8 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'ChadGPT',
-  description: 'Chat with ChadGPT - Your AI assistant',
-  generator: 'v0.app',
+  description: "Text Chad. He'll get back to you.",
+  icons: { icon: '/chad.png' },
 }
 
 export default function RootLayout({
