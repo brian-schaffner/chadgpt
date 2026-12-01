@@ -26,7 +26,7 @@ export const SCENES: Scene[] = [
   {
     id: "breakup",
     title: "The Breakup",
-    role: "Chad's Girlfriend",
+    role: "Girlfriend",
     setup: "Kitchen, 11pm. She's been crying. Chad is holding a cereal box.",
     prompts: [
       "We need to talk.",
